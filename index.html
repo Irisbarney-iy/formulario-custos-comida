@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Custos - Produção de Alimentos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #f5f1e8 0%, #e8dcc8 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+        }
+
+        h1 {
+            color: #4a3728;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #8b7355;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .product-section {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: #faf7f2;
+            border-radius: 8px;
+            border-left: 4px solid #d4a574;
+            position: relative;
+        }
+
+        .product-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .product-section h2 {
+            color: #6b5344;
+            font-size: 18px;
+        }
+
+        .btn-remove-product {
+            background: #f5e6d3;
+            color: #a0826d;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .btn-remove-product:hover {
+            background: #ecd4b8;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #4a3728;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d4a574;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #a0826d;
+            background: #fffbf7;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        .cost-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .btn-add {
+            background: #d4a574;
+            color: white;
+            flex: 1;
+        }
+
+        .btn-add:hover {
+            background: #c19566;
+        }
+
+        .currency-input {
+            position: relative;
+        }
+
+        .currency-input input {
+            padding-left: 35px;
+        }
+
+        .currency-input::before {
+            content: "R$";
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0826d;
+            font-weight: 500;
+        }
+
+        .info-box {
+            background: #f0e6d2;
+            padding: 15px;
+            border-radius: 6px;
+            color: #5a4539;
+            font-size: 13px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .submit-section {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #e8dcc8;
+        }
+
+        .button-submit-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .submit-btn {
+            background: #6b5344;
+            color: white;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .submit-btn:hover {
+            background: #5a4539;
+        }
+
+        .submit-btn-whatsapp {
+            background: #25d366;
+            color: white;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .submit-btn-whatsapp:hover {
+            background: #1fa857;
+        }
+
+        .success-message {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .products-container {
+            margin-bottom: 30px;
+        }
+
+        .add-product-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f0e6d2;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .btn-add-new {
+            background: #d4a574;
+            color: white;
+            padding: 12px 24px;
+            font-size: 16px;
+        }
+
+        .btn-add-new:hover {
+            background: #c19566;
+        }
+
+        .generic-costs-section {
+            margin-top: 30px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            .cost-row {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .button-submit-group {
+                grid-template-columns: 1fr;
+            }
+
+            .product-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💰 Planilha de Custos de Produção</h1>
+        <p class="subtitle">Preencha os gastos médios para cada produto</p>
+
+        <div class="info-box">
+            ℹ️ <strong>Como preencher:</strong> Informe os valores gastos com ingredientes, embalagem e tempo de preparação para cada produto. Você pode adicionar quantos produtos quiser!
+        </div>
+
+        <div class="success-message" id="successMessage">
+            ✅ Dados salvos com sucesso!
+        </div>
+
+        <form id="costForm">
+            <div class="products-container" id="productsContainer"></div>
+
+            <div class="add-product-section">
+                <button type="button" class="btn-add-new" id="btnAddProduct">➕ Adicionar Novo Produto</button>
+            </div>
+
+            <!-- CUSTOS GERAIS -->
+            <div class="product-section generic-costs-section">
+                <h2>🏠 Custos Gerais (mensais ou por lote)</h2>
+
+                <div class="form-group">
+                    <label>Gás/energia (custo estimado)</label>
+                    <div class="currency-input">
+                        <input type="number" name="gas_energia" placeholder="0.00" step="0.01">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Outros custos (descrição e valor)</label>
+                    <textarea name="outros_custos" placeholder="Ex: Aluguel de espaço, utensílios, etc."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Quantas unidades você produz em uma semana? (aproximado)</label>
+                    <input type="number" name="producao_semanal" placeholder="Ex: 50" step="1">
+                </div>
+            </div>
+
+            <div class="submit-section">
+                <div class="button-submit-group">
+                    <button type="button" class="submit-btn" id="btnDownloadCSV">📊 Baixar Planilha (CSV)</button>
+                    <button type="button" class="submit-btn-whatsapp" id="btnSendWhatsApp">💬 Enviar para WhatsApp</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Produtos padrão
+        const defaultProducts = [
+            { name: 'Empada', price: 6.50, icon: '🥟' },
+            { name: 'Pão (frango + mortadela)', price: 5.00, icon: '🥖' },
+            { name: 'Bolinho (cupcake c/ cobertura)', price: 5.50, icon: '🧁' }
+        ];
+
+        let productCount = defaultProducts.length;
+
+        function createProductSection(name = '', price = '', icon = '🍱') {
+            const id = `product_${Date.now()}_${Math.random()}`;
+            const isDefault = defaultProducts.some(p => p.name === name);
+            
+            return `
+                <div class="product-section" data-product-id="${id}">
+                    <div class="product-header">
+                        <h2>${icon} ${name || 'Novo Produto'}</h2>
+                        ${!isDefault ? `<button type="button" class="btn-remove-product" onclick="removeProduct('${id}')">✕ Remover</button>` : ''}
+                    </div>
+
+                    ${price ? `<p style="color: #8b7355; font-size: 13px; margin-bottom: 15px;">Preço de venda: <strong>R$ ${parseFloat(price).toFixed(2)}</strong></p>` : ''}
+
+                    <div class="form-group">
+                        <label>Nome do produto</label>
+                        <input type="text" name="${id}_nome" value="${name}" placeholder="Ex: Empada, Pão, etc." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Preço de venda (R$)</label>
+                        <div class="currency-input">
+                            <input type="number" name="${id}_preco" value="${price}" placeholder="0.00" step="0.01" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Custo total de ingredientes (por unidade)</label>
+                        <div class="currency-input">
+                            <input type="number" name="${id}_ingredientes" placeholder="0.00" step="0.01" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Custo de embalagem (por unidade)</label>
+                        <div class="currency-input">
+                            <input type="number" name="${id}_embalagem" placeholder="0.00" step="0.01">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tempo médio de preparação (minutos)</label>
+                        <input type="number" name="${id}_tempo" placeholder="5" step="0.5">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Observações</label>
+                        <textarea name="${id}_obs" placeholder="Ex: Ingredientes em lote, economia de escala, etc."></textarea>
+                    </div>
+                </div>
+            `;
+        }
+
+        function removeProduct(id) {
+            document.querySelector(`[data-product-id="${id}"]`).remove();
+        }
+
+        function initializeForm() {
+            const container = document.getElementById('productsContainer');
+            defaultProducts.forEach(product => {
+                container.innerHTML += createProductSection(product.name, product.price, product.icon);
+            });
+        }
+
+        document.getElementById('btnAddProduct').addEventListener('click', function(e) {
+            e.preventDefault();
+            const container = document.getElementById('productsContainer');
+            container.innerHTML += createProductSection('', '', '🍱');
+        });
+
+        document.getElementById('btnDownloadCSV').addEventListener('click', function(e) {
+            e.preventDefault();
+            generateAndDownloadCSV();
+        });
+
+        document.getElementById('btnSendWhatsApp').addEventListener('click', function(e) {
+            e.preventDefault();
+            sendToWhatsApp();
+        });
+
+        function generateAndDownloadCSV() {
+            const formData = new FormData(document.getElementById('costForm'));
+            const data = Object.fromEntries(formData);
+            
+            // Extrai produtos
+            const productIds = new Set();
+            Object.keys(data).forEach(key => {
+                const match = key.match(/^product_[\d.]+_[\d.]+/);
+                if (match) productIds.add(match[0]);
+            });
+
+            let csv = 'ANÁLISE DE CUSTOS - Negócio de Alimentos\n';
+            csv += `Data: ${new Date().toLocaleDateString('pt-BR')}\n\n`;
+            csv += 'PRODUTO,PREÇO VENDA,CUSTO INGREDIENTES,CUSTO EMBALAGEM,CUSTO TOTAL,MARGEM BRUTA,MARGEM %,TEMPO (MIN)\n';
+            
+            const produtos = {};
+            productIds.forEach(id => {
+                const nome = data[`${id}_nome`] || 'Sem nome';
+                const preco = parseFloat(data[`${id}_preco`]) || 0;
+                const ingredientes = parseFloat(data[`${id}_ingredientes`]) || 0;
+                const embalagem = parseFloat(data[`${id}_embalagem`]) || 0;
+                const tempo = parseFloat(data[`${id}_tempo`]) || 0;
+                const custo_total = ingredientes + embalagem;
+                const margem = preco - custo_total;
+                const margem_pct = preco > 0 ? ((margem / preco) * 100).toFixed(1) : 0;
+
+                csv += `${nome},${preco.toFixed(2)},${ingredientes.toFixed(2)},${embalagem.toFixed(2)},${custo_total.toFixed(2)},${margem.toFixed(2)},${margem_pct}%,${tempo}\n`;
+                produtos[id] = {
+                    nome, preco, ingredientes, embalagem, tempo,
+                    obs: data[`${id}_obs`] || ''
+                };
+            });
+
+            csv += '\n\nOBSERVAÇÕES DOS PRODUTOS:\n';
+            Object.keys(produtos).forEach(id => {
+                csv += `${produtos[id].nome}: ${produtos[id].obs}\n`;
+            });
+
+            csv += '\n\nCUSTOS GERAIS:\n';
+            csv += `Gás/Energia: R$ ${parseFloat(data.gas_energia || 0).toFixed(2)}\n`;
+            csv += `Outros custos: ${data.outros_custos}\n`;
+            csv += `Produção semanal: ${data.producao_semanal || 'Não informado'} unidades\n`;
+
+            const link = document.createElement('a');
+            link.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+            link.download = `custos_producao_${new Date().toISOString().split('T')[0]}.csv`;
+            link.click();
+
+            showSuccessMessage('📊 Planilha baixada com sucesso!');
+        }
+
+        function sendToWhatsApp() {
+            const formData = new FormData(document.getElementById('costForm'));
+            const data = Object.fromEntries(formData);
+            
+            const productIds = new Set();
+            Object.keys(data).forEach(key => {
+                const match = key.match(/^product_[\d.]+_[\d.]+/);
+                if (match) productIds.add(match[0]);
+            });
+
+            let mensagem = '📊 *ANÁLISE DE CUSTOS - Negócio de Alimentos*\n\n';
+            mensagem += `Data: ${new Date().toLocaleDateString('pt-BR')}\n\n`;
+            mensagem += '*PRODUTOS:*\n';
+            
+            productIds.forEach(id => {
+                const nome = data[`${id}_nome`] || 'Sem nome';
+                const preco = parseFloat(data[`${id}_preco`]) || 0;
+                const ingredientes = parseFloat(data[`${id}_ingredientes`]) || 0;
+                const embalagem = parseFloat(data[`${id}_embalagem`]) || 0;
+                const custo_total = ingredientes + embalagem;
+                const margem = preco - custo_total;
+                const margem_pct = preco > 0 ? ((margem / preco) * 100).toFixed(1) : 0;
+
+                mensagem += `\n${nome}\n`;
+                mensagem += `  Venda: R$ ${preco.toFixed(2)}\n`;
+                mensagem += `  Ingredientes: R$ ${ingredientes.toFixed(2)}\n`;
+                mensagem += `  Embalagem: R$ ${embalagem.toFixed(2)}\n`;
+                mensagem += `  Margem: R$ ${margem.toFixed(2)} (${margem_pct}%)\n`;
+            });
+
+            mensagem += `\n*CUSTOS GERAIS:*\n`;
+            mensagem += `Gás/Energia: R$ ${parseFloat(data.gas_energia || 0).toFixed(2)}\n`;
+            mensagem += `Outros: ${data.outros_custos}\n`;
+            mensagem += `Produção semanal: ${data.producao_semanal || 'Não informado'} un.\n`;
+
+            const whatsappNumber = '5585997387175'; // Seu número
+            const encodedMessage = encodeURIComponent(mensagem);
+            const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+            
+            window.open(whatsappLink, '_blank');
+            showSuccessMessage('💬 Abrindo WhatsApp...');
+        }
+
+        function showSuccessMessage(msg) {
+            const msgEl = document.getElementById('successMessage');
+            msgEl.textContent = msg;
+            msgEl.style.display = 'block';
+            setTimeout(() => {
+                msgEl.style.display = 'none';
+            }, 4000);
+        }
+
+        // Inicializa
+        initializeForm();
+    </script>
+</body>
+</html>
